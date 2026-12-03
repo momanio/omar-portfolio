@@ -33,7 +33,7 @@ function TechnologyList({ group, label }: { group: TechnologyGroup; label: strin
 }
 
 export const Tech = () => (
-  <Section idName="Tech" labelledBy="tech-heading" className="technology-section text-white">
+  <Section idName="Tech" labelledBy="tech-heading" className="technology-section">
     <h2 id="tech-heading" className="section-heading">Technologies</h2>
     <TechnologyList group="development" label="Development technologies" />
     <h3 className="technology-subheading">AI-assisted workflow</h3>

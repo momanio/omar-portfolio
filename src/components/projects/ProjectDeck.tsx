@@ -31,7 +31,7 @@ export function ProjectDeck({ projects, isLoading = false, usingFallback = false
   }
 
   return (
-    <section id="projects" aria-labelledby="projects-heading" className="project-deck mx-auto max-w-7xl px-5 py-12 text-slate-50 sm:px-12 sm:py-16 lg:px-16">
+    <section id="projects" aria-labelledby="projects-heading" className="project-deck mx-auto max-w-7xl px-5 py-12 text-ink sm:px-12 sm:py-16 lg:px-16">
       <div role="region" aria-label="Featured projects" aria-roledescription="carousel" onKeyDown={navigateShelf}>
         <header className="project-deck-header">
           <h2 id="projects-heading" tabIndex={-1}>Selected work</h2>

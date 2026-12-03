@@ -50,7 +50,7 @@ export const Contact = () => {
     catch { setCopied(false); setCopyFeedback("Copy is unavailable. Select the email address or open your email app."); }
     copyTimer.current = window.setTimeout(() => setCopyFeedback(""), 5000);
   };
-  return <Section idName="contact" labelledBy="contact-heading" className="text-white">
+  return <Section idName="contact" labelledBy="contact-heading">
     <h2 id="contact-heading" className="section-heading">Let’s work together.</h2>
     <div className="contact-layout">
       <div className="contact-details"><p>Have a project in mind? Send a message or contact me directly.</p>
