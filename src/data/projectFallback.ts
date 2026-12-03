@@ -29,7 +29,7 @@ export const projectFallback: ProjectSnapshot[] = [
     "role": "Storefront and CMS development",
     "legacyBody": "Full Stack bakery website",
     "problem": "How can customers build a pastry box in Arabic or English and send it to the bakery?",
-    "summary": "I built a bilingual menu, a box builder, and a WhatsApp order handoff for a home bakery in Jordan.",
+    "summary": "Build a pastry box in Arabic or English and order it on WhatsApp.",
     "result": "Switching languages keeps the selected items and quantities in the box.",
     "highlights": [
       "The bakery can edit categories, products, and translations in Sanity.",
@@ -78,7 +78,7 @@ export const projectFallback: ProjectSnapshot[] = [
     "year": null,
     "role": "Frontend developer",
     "problem": "How can a clinic visitor request an appointment in Arabic or English?",
-    "summary": "I built a bilingual clinic demo that turns an appointment request into a WhatsApp message for the visitor to review.",
+    "summary": "A bilingual clinic demo for requesting appointments over WhatsApp.",
     "result": "The page remembers the selected language on a return visit.",
     "highlights": [
       "I kept clinic details in one configuration and used typed translation keys to keep the Arabic and English interfaces in sync.",
@@ -285,7 +285,7 @@ export const projectFallback: ProjectSnapshot[] = [
     "gallery": [],
     "year": null,
     "role": "Frontend developer",
-    "summary": "I built a single-page site that walks visitors through the agency’s process, services, and contact form.",
+    "summary": "An illustrated service gallery where clients explore the agency’s design work and get in touch.",
     "highlights": [
       "I separated the agency’s process from its service examples. Visitors can see how the team works before choosing a service.",
       "I built the service slider around a single list. Each entry supplies its own name, description, and artwork, so editing one service updates its slide.",

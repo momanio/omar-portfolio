@@ -12,6 +12,7 @@ import { StudyPageContent } from "@/pages/projects/ProjectStudyPage";
 import { fetchProjects } from "@/services/ProjectsService";
 import { pageMetadata } from "@/utils/pageMetadata";
 import { studyPath } from "@/utils/projectRoutes";
+import { projectIntro } from "@/utils/project";
 
 export async function renderStudies() {
   const projects = await fetchProjects(AbortSignal.timeout(4000)).catch(() => {
@@ -35,7 +36,7 @@ export function renderCriticalShell(notFound = false) {
     <section id="experience" className="recovery-page" aria-labelledby="static-experience-heading"><h2 id="static-experience-heading">Experience and education</h2><ol>{timelineFallback.map((entry) => <li key={entry.id} dir="auto"><strong>{entry.title}</strong><p>{entry.organization}</p></li>)}</ol></section>
     <section id="projects" className="recovery-page" aria-labelledby="static-projects-heading"><h2 id="static-projects-heading">Selected projects</h2><ul>{projectFallback.map((project) => {
       const path = studyPath(project.slug.current);
-      return <li key={project._id} dir="auto"><strong>{path ? <a href={path}>{project.title}</a> : project.title}</strong>{project.summary && <p>{project.summary}</p>}<p>{project.techStack.join(" · ")}</p></li>;
+      return <li key={project._id} dir="auto"><strong>{path ? <a href={path}>{project.title}</a> : project.title}</strong><p>{projectIntro(project)}</p></li>;
     })}</ul><p>Additional project dialogs require JavaScript.</p></section>
     <section id="contact" className="recovery-page" aria-labelledby="static-contact-heading"><h2 id="static-contact-heading">Get in touch</h2><a className="button-primary" href={`mailto:${contact.email}`}>Email {contact.email}</a><a className="button-secondary" href={contact.linkedin}>LinkedIn</a><a className="button-secondary" href={contact.github}>GitHub</a></section>
   </noscript></>}</main></MemoryRouter>);

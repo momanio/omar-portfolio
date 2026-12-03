@@ -70,7 +70,8 @@ export function ProjectOverlay({ project, origin, onClose }: { project: Project 
   return createPortal(
     <dialog ref={dialogRef} id="project-case-study" className="project-overlay" aria-modal="true" aria-labelledby="project-study-title" onCancel={(event) => { event.preventDefault(); if (!closing) onClose(); }} onKeyDown={(event) => {
       if (event.key !== "Tab") return;
-      const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], [tabindex="0"]')).filter((element) => element.getClientRects().length > 0);
+      const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], summary, input[type="radio"]:checked, [tabindex="0"]'))
+        .filter((element) => element.getClientRects().length > 0 && (!element.closest("details:not([open])") || element.matches("summary")));
       const first = controls[0]; const last = controls[controls.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }

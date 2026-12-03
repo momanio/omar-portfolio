@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { FiArrowUpRight, FiChevronDown } from "react-icons/fi";
 import type { Project } from "@/types/project";
-import { selectProjectShelf } from "@/utils/project";
+import { projectIntro, selectProjectShelf } from "@/utils/project";
 import { useProjectOverlay } from "@/hooks/useProjectOverlay";
 import { SectionLink } from "@/components/navigation/SectionLink";
 import { ProjectCard } from "./ProjectCard";
@@ -54,7 +54,7 @@ export function ProjectDeck({ projects, isLoading = false, usingFallback = false
         <summary>More work <span>{more.length}</span><FiChevronDown aria-hidden="true" /></summary>
         <ul>{more.map((project) => {
           const path = studyPath(project.slug.current);
-          const content = <><strong dir="auto">{project.title}</strong><span dir="auto">{project.problem || project.summary || project.techStack.join(", ")}</span><FiArrowUpRight aria-hidden="true" /></>;
+          const content = <><strong dir="auto">{project.title}</strong><span dir="auto">{projectIntro(project)}</span><FiArrowUpRight aria-hidden="true" /></>;
           return <li key={project._id}>{path ? <a href={path}>{content}</a> : <button type="button" aria-haspopup="dialog" onClick={(event) => open(project, event.currentTarget)}>{content}</button>}</li>;
         })}</ul>
       </details>}

@@ -110,6 +110,17 @@ export function projectNumber(index: number): string {
   return new Intl.NumberFormat("en", { minimumIntegerDigits: 2, useGrouping: false }).format(index + 1);
 }
 
+export function projectIntro(project: Project): string {
+  const copy = (project.summary || project.problem || project.result || "").trim();
+  // Older CMS entries sometimes use the entire project write-up as the summary.
+  const maxLength = 145;
+  if (copy.length <= maxLength) return copy;
+  const firstSentence = copy.split(/(?<=[.!?؟。])\s+|\n/u, 1)[0];
+  if (firstSentence.length <= maxLength) return firstSentence;
+  const lastSpace = firstSentence.slice(0, maxLength + 1).search(/\s+\S*$/u);
+  return firstSentence.slice(0, lastSpace > 0 ? lastSpace : maxLength) + "…";
+}
+
 export function selectProjectShelf(projects: Project[]) {
   const sorted = sortProjects(projects);
   const curated = standaloneSlugs
