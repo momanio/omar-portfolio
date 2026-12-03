@@ -9,10 +9,10 @@ const Projects = lazy(() => import("../projects/Projects").then(({ Projects }) =
 const Contact = lazy(() => import("../contact/Contact").then(({ Contact }) => ({ default: Contact })));
 
 const Home = () => <div className="relative"><Hero />
-  <div className="bg-gradient-to-b from-black via-gray-900 to-gray-800"><DeferredSection id="about" title="About" kind="about"><About /></DeferredSection></div>
-  <div className="bg-gradient-to-b from-black via-gray-900 to-gray-800 pb-10"><DeferredSection id="Tech" title="Technologies" kind="tech"><Tech /></DeferredSection></div>
-  <div className="bg-gradient-to-b from-black via-gray-900 to-gray-800"><DeferredSection id="experience" title="Experience" kind="experience"><Experience /></DeferredSection></div>
-  <div className="bg-gradient-to-b from-black via-gray-900 to-gray-800"><DeferredSection id="projects" title="Projects" kind="projects"><Projects /></DeferredSection></div>
-  <div className="bg-gradient-to-b from-black via-gray-900 to-gray-800"><DeferredSection id="contact" title="Contact" kind="contact"><Contact /></DeferredSection></div>
+  <div className="bg-gradient-to-b from-canvas via-surface to-surface-alt"><DeferredSection id="about" title="About" kind="about"><About /></DeferredSection></div>
+  <div className="bg-gradient-to-b from-canvas via-surface to-surface-alt pb-10"><DeferredSection id="Tech" title="Technologies" kind="tech"><Tech /></DeferredSection></div>
+  <div className="bg-gradient-to-b from-canvas via-surface to-surface-alt"><DeferredSection id="experience" title="Experience" kind="experience"><Experience /></DeferredSection></div>
+  <div className="bg-gradient-to-b from-canvas via-surface to-surface-alt"><DeferredSection id="projects" title="Projects" kind="projects"><Projects /></DeferredSection></div>
+  <div className="bg-gradient-to-b from-canvas via-surface to-surface-alt"><DeferredSection id="contact" title="Contact" kind="contact"><Contact /></DeferredSection></div>
 </div>;
 export default Home;

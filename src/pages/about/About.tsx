@@ -7,7 +7,7 @@ import ServiceCard from "@/components/ServiceCard";
 export const About = () => {
   const { data, isError, refetch, isFetching } = useAbout();
   const about = data?.[0] ?? aboutFallback;
-  return <Section idName="about" labelledBy="about-heading" className="text-white">
+  return <Section idName="about" labelledBy="about-heading">
     <h2 id="about-heading" className="section-heading" dir="auto">{about.about || aboutFallback.about}</h2>
     <p className="about-copy" dir="auto">{about.body || aboutFallback.body}</p>
     {isError && <p className="content-notice" role="status">Showing saved background information. <button type="button" disabled={isFetching} onClick={() => void refetch()}>{isFetching ? "Retrying…" : "Retry live content"}</button></p>}

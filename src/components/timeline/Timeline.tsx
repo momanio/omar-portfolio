@@ -20,17 +20,17 @@ export function Timeline({ entries, usingFallback, isLoading }: { entries: Timel
   const currentIndex = Math.min(activeIndex, Math.max(0, sorted.length - 1));
 
   return (
-    <section ref={container} id="experience" aria-labelledby="experience-heading" className="career-timeline relative isolate mx-auto max-w-7xl scroll-mt-24 px-6 py-16 text-slate-50 sm:px-16 sm:py-24">
+    <section ref={container} id="experience" aria-labelledby="experience-heading" className="career-timeline relative isolate mx-auto max-w-7xl scroll-mt-24 px-6 py-16 text-ink sm:px-16 sm:py-24">
       <div className="timeline-grid-clip pointer-events-none absolute inset-0 -z-10 overflow-clip" aria-hidden="true"><div data-timeline-grid className="timeline-grid absolute" /></div>
       <header className="relative mb-12 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
         <div>
-          <h2 id="experience-heading" className="max-w-2xl text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">A path in<br /><span className="text-slate-400">the making.</span></h2>
-          <p className="mt-6 max-w-md text-base leading-7 text-slate-300">Education & experience. The places, people, and work along the way.</p>
+          <h2 id="experience-heading" className="max-w-2xl text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">A path in<br /><span className="text-muted">the making.</span></h2>
+          <p className="mt-6 max-w-md text-base leading-7 text-secondary">Education & experience. The places, people, and work along the way.</p>
         </div>
-        <div className="flex items-center gap-6 text-xs text-slate-300 lg:pb-1">
+        <div className="flex items-center gap-6 text-xs text-secondary lg:pb-1">
           <span className="flex items-center gap-2"><span className="timeline-kind-mark" aria-hidden="true" />Work</span>
           <span className="flex items-center gap-2"><span className="timeline-kind-mark is-education" aria-hidden="true" />Education</span>
-          <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="timeline-link ml-auto inline-flex min-h-11 items-center gap-2 font-semibold text-slate-100 underline decoration-slate-500 underline-offset-4 lg:ml-2">
+          <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="timeline-link ml-auto inline-flex min-h-11 items-center gap-2 font-semibold text-ink underline decoration-control underline-offset-4 lg:ml-2">
             Résumé<FiArrowUpRight aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span>
           </a>
         </div>
@@ -44,7 +44,7 @@ export function Timeline({ entries, usingFallback, isLoading }: { entries: Timel
         </dl> : <p>{latestRole.highlight || latestRole.description}</p>}
       </section>}
       <p className="sr-only" role="status">{isLoading ? "Loading career entries. Showing the saved timeline." : usingFallback ? "Showing the saved career timeline. Live entries are unavailable." : "Career timeline loaded."}</p>
-      {usingFallback && !isLoading && <p className="mb-5 text-xs leading-6 text-slate-400">Showing the saved timeline while live entries are unavailable.</p>}
+      {usingFallback && !isLoading && <p className="mb-5 text-xs leading-6 text-muted">Showing the saved timeline while live entries are unavailable.</p>}
       {sorted.length > 0 && (
         <>
           <TimelineProgress entries={sorted} activeIndex={currentIndex} />
@@ -62,9 +62,9 @@ export function Timeline({ entries, usingFallback, isLoading }: { entries: Timel
           </div>
         </>
       )}
-      <footer className="relative mt-4 flex flex-col justify-between gap-6 border-t border-slate-700 pt-7 sm:flex-row sm:items-center">
-        <p className="text-sm text-slate-400">{sorted.some((entry) => entry.isCurrent) ? "The path continues." : "Every step, part of the story."}</p>
-        <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="timeline-link inline-flex min-h-11 items-center gap-3 self-start text-sm font-semibold text-slate-50 underline decoration-slate-500 underline-offset-8">
+      <footer className="relative mt-4 flex flex-col justify-between gap-6 border-t border-rule pt-7 sm:flex-row sm:items-center">
+        <p className="text-sm text-muted">{sorted.some((entry) => entry.isCurrent) ? "The path continues." : "Every step, part of the story."}</p>
+        <a href={resumeUrl} target="_blank" rel="noopener noreferrer" className="timeline-link inline-flex min-h-11 items-center gap-3 self-start text-sm font-semibold text-ink underline decoration-control underline-offset-8">
           View my résumé<FiArrowUpRight aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span>
         </a>
       </footer>

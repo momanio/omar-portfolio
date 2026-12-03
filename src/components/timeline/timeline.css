@@ -1,25 +1,24 @@
-/* The established dark palette and Work Sans are inherited from the portfolio. */
 .career-timeline {
-  --route-accent: var(--color-indigo-400);
-  --route-ground: var(--color-gray-900);
+  --route-accent: var(--color-path);
+  --route-ground: var(--color-surface);
 }
-.career-timeline ::selection { color: var(--color-slate-50); background: var(--color-indigo-600); }
-.timeline-grid { inset: -160px 0; background-image: linear-gradient(to right, var(--color-slate-400) 1px, transparent 1px), linear-gradient(to bottom, var(--color-slate-400) 1px, transparent 1px); background-size: 64px 64px; opacity: 0.055; }
+.career-timeline ::selection { color: white; background: var(--color-action); }
+.timeline-grid { inset: -160px 0; background-image: linear-gradient(to right, var(--color-muted) 1px, transparent 1px), linear-gradient(to bottom, var(--color-muted) 1px, transparent 1px); background-size: 64px 64px; opacity: 0.055; }
 .timeline-progress { top: 96px; }
 .timeline-route { padding-block: 16px 32px; }
 .timeline-path { color: var(--route-accent); }
-[data-route-track] { stroke: var(--color-slate-600); }
+[data-route-track] { stroke: var(--color-divider); }
 .timeline-stop { padding: 96px 0 24px 40px; }
 .timeline-node { top: 120px; left: 8px; color: var(--route-accent); }
-.timeline-stop[data-kind="education"] .timeline-node { color: var(--color-slate-200); }
+.timeline-stop[data-kind="education"] .timeline-node { color: var(--color-body); }
 .timeline-node-shell { fill: var(--route-ground); }
-.timeline-kind-mark { display: inline-block; width: 7px; height: 7px; border: 1px solid var(--color-indigo-300); border-radius: 50%; flex-shrink: 0; }
-.timeline-kind-mark.is-education { border-color: var(--color-slate-200); border-radius: 0; transform: rotate(45deg); }
-.timeline-year { top: 20px; left: 40px; font-size: clamp(4rem, 12vw, 5rem); color: transparent; -webkit-text-stroke: 1px var(--color-slate-400); opacity: 0.35; }
+.timeline-kind-mark { display: inline-block; width: 7px; height: 7px; border: 1px solid var(--color-accent); border-radius: 50%; flex-shrink: 0; }
+.timeline-kind-mark.is-education { border-color: var(--color-body); border-radius: 0; transform: rotate(45deg); }
+.timeline-year { top: 20px; left: 40px; font-size: clamp(4rem, 12vw, 5rem); color: transparent; -webkit-text-stroke: 1px var(--color-muted); opacity: 0.35; }
 .timeline-card { overflow-wrap: anywhere; }
-.timeline-link { touch-action: manipulation; -webkit-tap-highlight-color: var(--color-indigo-400); scroll-margin-block: 160px 24px; }
-.timeline-link:hover { color: var(--color-indigo-300); text-decoration-color: currentColor; }
-.timeline-link:focus-visible { outline: 2px solid var(--color-indigo-300); outline-offset: 6px; border-radius: 2px; }
+.timeline-link { touch-action: manipulation; -webkit-tap-highlight-color: var(--color-path); scroll-margin-block: 160px 24px; }
+.timeline-link:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+.timeline-link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 6px; border-radius: 2px; }
 @media (min-width: 1024px) {
   .timeline-route { padding-block: 32px 40px; }
   .timeline-stop { padding: 32px 0 40px; }
@@ -29,7 +28,7 @@
   .timeline-stop:nth-child(even) .timeline-card { margin-left: 60%; }
   .timeline-year { top: 0; right: 2%; left: auto; font-size: clamp(6rem, 10vw, 9rem); opacity: 0.24; }
   .timeline-stop:nth-child(even) .timeline-year { right: auto; left: 2%; }
-  .timeline-card::after { content: ""; position: absolute; top: 24px; left: calc(100% + 16px); width: 24px; height: 1px; background: var(--color-slate-600); }
+  .timeline-card::after { content: ""; position: absolute; top: 24px; left: calc(100% + 16px); width: 24px; height: 1px; background: var(--color-divider); }
   .timeline-stop:nth-child(even) .timeline-card::after { left: auto; right: calc(100% + 16px); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -37,9 +36,9 @@
   [data-node-fill] { opacity: 1; }
 }
 
-.role-spotlight { margin-bottom: 2rem; padding-block: 1.35rem; border-block: 1px solid #465368; }
+.role-spotlight { margin-bottom: 2rem; padding-block: 1.35rem; border-block: 1px solid var(--color-divider); }
 .role-spotlight h3 { font-size: clamp(1.25rem, 3vw, 2rem); font-weight: 600; }
 .role-spotlight dl { display: grid; gap: 1rem; margin-top: 1rem; }
-.role-spotlight dt { font-weight: 600; color: #c7d2fe; font-size: .85rem; }
-.role-spotlight dd { margin-top: .25rem; max-width: 48ch; color: #e2e8f0; }
+.role-spotlight dt { font-weight: 600; color: var(--color-accent); font-size: .85rem; }
+.role-spotlight dd { margin-top: .25rem; max-width: 48ch; color: var(--color-body); }
 @media (min-width: 768px) { .role-spotlight dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; } }

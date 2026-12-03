@@ -6,8 +6,21 @@
     <title>Omar Momani — Frontend Developer</title>
     <meta name="description" content="Frontend developer building modern, responsive web applications with React and Angular. Explore Omar Momani’s work and get in touch." />
     <meta name="robots" content="index,follow" />
-    <meta name="theme-color" content="#111827" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" data-theme="light" content="#d8dfe4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" data-theme="dark" content="#111827" media="(prefers-color-scheme: dark)" />
+    <script>
+      // Restore the visitor's choice before the prerendered page paints.
+      try {
+        const theme = localStorage.getItem("portfolio-theme");
+        if (theme === "dark" || theme === "light") {
+          document.documentElement.dataset.theme = theme;
+          for (const color of document.querySelectorAll('meta[name="theme-color"]')) {
+            color.media = color.dataset.theme === theme ? "all" : "not all";
+          }
+        }
+      } catch { /* The system color scheme still works without storage. */ }
+    </script>
     <link rel="canonical" href="https://omarmomani.is-a.dev/" />
     <link rel="preload" href="/fonts/work-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
